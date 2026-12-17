@@ -484,18 +484,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { error: null };
       }
 
-      if (isRunningInExpoGo()) {
-        return {
-          error:
-            "Login Google memerlukan Development Build. Gunakan email dan password selama pengujian di Expo Go.",
-        };
-      }
-
-      const redirectTo = makeRedirectUri({
-        scheme: "antriyuk",
-        path: "login",
-        native: "antriyuk://login",
-      });
+      const redirectTo = isRunningInExpoGo()
+        ? makeRedirectUri({ path: "login" })
+        : makeRedirectUri({
+            scheme: "antriyuk",
+            path: "login",
+            native: "antriyuk://login",
+          });
 
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: "google",
@@ -516,7 +511,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { error: "Login Google dibatalkan atau tidak selesai." };
       }
 
-      if (result.url.split(/[?#]/)[0] !== redirectTo.split(/[?#]/)[0]) {
+      const normalizeBaseUrl = (url: string) =>
+        url.split(/[?#]/)[0].replace(/\/+$/, "");
+
+      if (normalizeBaseUrl(result.url) !== normalizeBaseUrl(redirectTo)) {
         return { error: "Alamat kembali login Google tidak valid." };
       }
 
