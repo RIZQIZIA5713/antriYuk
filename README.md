@@ -8,7 +8,6 @@ AntriYuk adalah aplikasi antrean digital berbasis Expo dan React Native untuk tu
 - Dashboard pengguna: beranda, antrean aktif, riwayat, dan profil.
 - Pencarian, kategori, detail tempat dan layanan.
 - CRUD antrean: ambil, lihat, ubah status, hapus riwayat.
-- Panel Admin dan Super Admin, pengelolaan role serta tampilan audit log.
 - Proteksi navigasi berdasarkan sesi dan role.
 
 ## Teknologi
