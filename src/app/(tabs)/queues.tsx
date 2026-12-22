@@ -10,12 +10,14 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect, useRouter } from "expo-router";
-import { colors, commonStyles } from "../../styles/theme";
+import { colors, commonStyles, desktopStyles } from "../../styles/theme";
+import { useDesktopLayout } from "../../hooks/useDesktopLayout";
 import { useAuth } from "../../context/AuthContext";
 import { deleteOwnQueueTicket, fetchQueues } from "../../services/antriyukApi";
 import type { Queue } from "../../data/queues";
 
 export default function QueuesScreen() {
+  const { desktop } = useDesktopLayout();
   const router = useRouter();
   const { userId } = useAuth();
   const [activeTab, setActiveTab] = useState<"Aktif" | "Selesai">("Aktif");
@@ -103,7 +105,7 @@ export default function QueuesScreen() {
   return (
     <SafeAreaView style={commonStyles.screen} edges={["top"]}>
       <StatusBar barStyle="dark-content" />
-      <ScrollView contentContainerStyle={[commonStyles.container, { paddingBottom: 28 }]}>
+      <ScrollView contentContainerStyle={[commonStyles.container, desktop && desktopStyles.content, { paddingBottom: 28 }]}>
         {/* Header */}
         <View
           style={{
@@ -130,7 +132,7 @@ export default function QueuesScreen() {
               ←
             </Text>
           </Pressable>
-          <Text style={{ fontSize: 19, fontWeight: "800", color: colors.text }}>
+          <Text style={[{ fontSize: 19, fontWeight: "800", color: colors.text }, desktop && desktopStyles.heading]}>
             Antrean Saya
           </Text>
         </View>
@@ -214,13 +216,13 @@ export default function QueuesScreen() {
             ) : null}
           </View>
         ) : (
-          <View style={{ gap: 14 }}>
+          <View style={[{ gap: 14 }, desktop && desktopStyles.grid]}>
             {items.map((item) => {
               const isDanger = item.status === "Dibatalkan";
               const isFinished = item.status === "Selesai" || isDanger;
 
               return (
-                <View key={item.id} style={commonStyles.card}>
+                <View key={item.id} style={[commonStyles.card, desktop && desktopStyles.half]}>
                   <Pressable
                     onPress={() =>
                       router.push({

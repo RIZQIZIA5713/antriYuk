@@ -126,3 +126,62 @@ export const commonStyles = StyleSheet.create({
   },
 });
 
+
+/** Responsive overrides applied only on large web screens. */
+export const desktopStyles = StyleSheet.create({
+  content: {
+    maxWidth: 1200,
+    paddingHorizontal: 36,
+    paddingTop: 32,
+  },
+  focusedContent: {
+    maxWidth: 1040,
+    paddingHorizontal: 36,
+    paddingTop: 32,
+  },
+  authContent: {
+    maxWidth: 520,
+    paddingHorizontal: 20,
+    paddingVertical: 40,
+  },
+  authCard: {
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 24,
+    padding: 32,
+    shadowColor: colors.primary,
+    shadowOpacity: 0.09,
+    shadowRadius: 24,
+    shadowOffset: { width: 0, height: 8 },
+  },
+  grid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "stretch",
+    gap: 16,
+  },
+  half: {
+    width: "48%",
+    minWidth: 0,
+  },
+  third: {
+    width: "32%",
+    minWidth: 0,
+  },
+  split: {
+    flexDirection: "row",
+    gap: 24,
+    alignItems: "flex-start",
+  },
+  column: {
+    flex: 1,
+    minWidth: 0,
+  },
+  heading: {
+    fontSize: 28,
+    lineHeight: 36,
+    fontWeight: "800",
+    color: colors.text,
+  },
+});

@@ -9,13 +9,15 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { colors, commonStyles } from "../styles/theme";
+import { colors, commonStyles, desktopStyles } from "../styles/theme";
+import { useDesktopLayout } from "../hooks/useDesktopLayout";
 import type { PlaceItem } from "../data/places";
 import { fetchPlaceById } from "../services/antriyukApi";
 
 type ExtendedPlace = PlaceItem & { rating?: string | number; reviewsCount?: number; queueCount?: number };
 
 export default function DetailScreen() {
+  const { desktop } = useDesktopLayout();
   const router = useRouter();
   const params = useLocalSearchParams<{ id?: string | string[] }>();
   const rawId = Array.isArray(params.id) ? params.id[0] : params.id;
@@ -72,9 +74,10 @@ export default function DetailScreen() {
   return (
     <SafeAreaView style={commonStyles.screen} edges={["top"]}>
       <StatusBar barStyle="dark-content" />
-      <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
+      <ScrollView contentContainerStyle={[{ paddingBottom: 32 }, desktop && [commonStyles.container, desktopStyles.focusedContent]]}>
+        <View style={desktop && desktopStyles.split}>
         {/* Foto Header + Tombol Aksi */}
-        <View style={{ position: "relative", height: 220, backgroundColor: colors.secondary }}>
+        <View style={[{ position: "relative", height: 220, backgroundColor: colors.secondary }, desktop && { flex: 1, height: 420, borderRadius: 20, overflow: "hidden" }]}>
           <Image
             key={`detail-hero-${String(place.id)}`}
             source={{ uri: place.imageUrl || place.image }}
@@ -132,7 +135,7 @@ export default function DetailScreen() {
         </View>
 
         {/* Info Utama */}
-        <View style={[commonStyles.container, { paddingTop: 16 }]}>
+        <View style={[commonStyles.container, { paddingTop: 16 }, desktop && { flex: 1.25, width: undefined, maxWidth: undefined, paddingHorizontal: 0, paddingTop: 0, alignSelf: "stretch" }]}>
           <View
             style={{
               flexDirection: "row",
@@ -330,6 +333,7 @@ export default function DetailScreen() {
               </Text>
             </View>
           )}
+        </View>
         </View>
       </ScrollView>
     </SafeAreaView>

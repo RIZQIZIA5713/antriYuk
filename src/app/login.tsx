@@ -12,11 +12,13 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
-import { colors, commonStyles } from "../styles/theme";
+import { colors, commonStyles, desktopStyles } from "../styles/theme";
+import { useDesktopLayout } from "../hooks/useDesktopLayout";
 import { useAuth } from "../context/AuthContext";
 import { GoogleIcon } from "../components/GoogleIcon";
 
 export default function LoginScreen() {
+  const { desktop } = useDesktopLayout();
   const router = useRouter();
   const { isLoggedIn, loginWithEmail, loginWithGoogle } = useAuth();
   const [identifier, setIdentifier] = useState("");
@@ -100,15 +102,17 @@ export default function LoginScreen() {
           style={{ flex: 1 }}
           contentContainerStyle={[
             commonStyles.container,
+            desktop && desktopStyles.authContent,
             {
               flexGrow: 1,
-              justifyContent: focused ? "flex-start" : "center",
-              paddingBottom: 24,
+              justifyContent: focused && !desktop ? "flex-start" : "center",
+              paddingBottom: desktop ? 40 : 24,
             },
           ]}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
         >
+          <View style={desktop && desktopStyles.authCard}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
             <View
               style={{
@@ -143,10 +147,10 @@ export default function LoginScreen() {
             Antrean lebih mudah, waktu lebih berarti.
           </Text>
 
-          <Text style={{ fontSize: 20, fontWeight: "700", color: colors.text }}>
+          <Text style={[{ fontSize: 20, fontWeight: "700", color: colors.text }, desktop && desktopStyles.heading]}>
             Masuk ke akun Anda
           </Text>
-          <Text style={commonStyles.subtitle}>
+          <Text style={[commonStyles.subtitle, desktop && { marginTop: 4, marginBottom: 20 }]}>
             Nikmati kemudahan mengambil antrean dan mengelola layanan.
           </Text>
 
@@ -268,6 +272,7 @@ export default function LoginScreen() {
               </Text>
             </Text>
           </Pressable>
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

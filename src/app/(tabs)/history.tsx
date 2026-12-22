@@ -13,12 +13,14 @@ import { useFocusEffect, useRouter } from "expo-router";
 import type { Queue } from "../../data/queues";
 import { deleteOwnQueueTicket, fetchQueues } from "../../services/antriyukApi";
 import { useAuth } from "../../context/AuthContext";
-import { colors, commonStyles } from "../../styles/theme";
+import { colors, commonStyles, desktopStyles } from "../../styles/theme";
+import { useDesktopLayout } from "../../hooks/useDesktopLayout";
 import QueueTicketCard from "../../components/QueueTicketCard";
 
 type HistoryFilter = "Semua" | "Selesai" | "Dibatalkan";
 
 export default function HistoryScreen() {
+  const { desktop } = useDesktopLayout();
   const router = useRouter();
   const { userId } = useAuth();
   const [filter, setFilter] = useState<HistoryFilter>("Semua");
@@ -115,9 +117,9 @@ export default function HistoryScreen() {
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={[commonStyles.container, { paddingBottom: 28 }]}
+        contentContainerStyle={[commonStyles.container, desktop && desktopStyles.content, { paddingBottom: 28 }]}
       >
-        <Text style={{ fontSize: 21, fontWeight: "800", color: colors.text }}>
+        <Text style={[{ fontSize: 21, fontWeight: "800", color: colors.text }, desktop && desktopStyles.heading]}>
           Riwayat Antrean
         </Text>
         <Text style={[commonStyles.subtitle, { marginTop: 4, marginBottom: 14 }]}>
@@ -187,9 +189,9 @@ export default function HistoryScreen() {
             ) : null}
           </View>
         ) : (
-          <View style={{ gap: 12 }}>
+          <View style={[{ gap: 12 }, desktop && desktopStyles.grid]}>
             {historyItems.map((queue) => (
-              <View key={queue.id} style={{ gap: 6 }}>
+              <View key={queue.id} style={[{ gap: 6 }, desktop && desktopStyles.half]}>
                 <QueueTicketCard
                   queue={queue}
                   onOpenTicket={handleOpenTicket}

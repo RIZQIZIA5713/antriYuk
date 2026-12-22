@@ -10,7 +10,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect, useRouter } from "expo-router";
-import { colors, commonStyles } from "../../styles/theme";
+import { colors, commonStyles, desktopStyles } from "../../styles/theme";
+import { useDesktopLayout } from "../../hooks/useDesktopLayout";
 import type { PlaceItem } from "../../data/places";
 
 import { fetchPlacesWithServices } from "../../services/antriyukApi";
@@ -28,6 +29,7 @@ const CATEGORY_CARDS = [
 ];
 
 export default function HomeScreen() {
+  const { desktop, wide } = useDesktopLayout();
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -73,7 +75,7 @@ export default function HomeScreen() {
     <SafeAreaView style={commonStyles.screen} edges={["top"]}>
       <StatusBar barStyle="dark-content" />
       <ScrollView
-        contentContainerStyle={[commonStyles.container, { paddingBottom: 28 }]}
+        contentContainerStyle={[commonStyles.container, desktop && desktopStyles.content, { paddingBottom: 28 }]}
         keyboardShouldPersistTaps="handled"
       >
         {/* Header */}
@@ -142,7 +144,7 @@ export default function HomeScreen() {
           style={{
             backgroundColor: colors.primary,
             borderRadius: 18,
-            padding: 16,
+            padding: desktop ? 28 : 16,
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "space-between",
@@ -154,12 +156,12 @@ export default function HomeScreen() {
             <Text
               style={{
                 color: "#FFFFFF",
-                fontSize: 16,
+                fontSize: desktop ? 26 : 16,
                 fontWeight: "800",
-                lineHeight: 22,
+                lineHeight: desktop ? 34 : 22,
               }}
             >
-              Antrean lebih mudah{"\n"}di genggamanmu!
+              Antrean lebih mudah{desktop ? " " : "\n"}di genggamanmu!
             </Text>
             <Text
               style={{
@@ -281,7 +283,7 @@ export default function HomeScreen() {
           Tempat Pelayanan
         </Text>
 
-        <View style={{ gap: 12 }}>
+        <View style={[{ gap: 12 }, desktop && desktopStyles.grid]}>
           {!loaded ? <Text>Memuat tempat pelayanan...</Text> : loadError ? <Text>{loadError}</Text> : filteredPlaces.length === 0 ? <Text>Tempat pelayanan tidak ditemukan.</Text> : null}
           {filteredPlaces.map((place, idx) => (
             <Pressable
@@ -295,21 +297,23 @@ export default function HomeScreen() {
                   alignItems: "center",
                   gap: 12,
                 },
+                desktop && (wide ? desktopStyles.third : desktopStyles.half),
+                desktop && { flexDirection: "column", alignItems: "stretch", padding: 14 },
               ]}
             >
               <Image
                 key={`home-thumb-${String(place.id)}`}
                 source={{ uri: place.imageUrl || place.image }}
                 style={{
-                  width: 72,
-                  height: 72,
+                  width: desktop ? "100%" : 72,
+                  height: desktop ? 150 : 72,
                   borderRadius: 12,
                   backgroundColor: colors.secondary,
                 }}
                 resizeMode="cover"
               />
 
-              <View style={{ flex: 1 }}>
+              <View style={{ flex: 1, minWidth: 0 }}>
                 <View
                   style={{
                     flexDirection: "row",
@@ -374,7 +378,7 @@ export default function HomeScreen() {
                   >
                     {place.address}
                   </Text>
-                  <Text
+                  {!desktop && <Text
                     style={{
                       fontSize: 11.5,
                       color: colors.textLight,
@@ -382,7 +386,7 @@ export default function HomeScreen() {
                     }}
                   >
                     {place.address}
-                  </Text>
+                  </Text>}
                 </View>
               </View>
             </Pressable>

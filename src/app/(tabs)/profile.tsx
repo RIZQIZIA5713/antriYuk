@@ -13,7 +13,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
-import { colors, commonStyles } from "../../styles/theme";
+import { colors, commonStyles, desktopStyles } from "../../styles/theme";
+import { useDesktopLayout } from "../../hooks/useDesktopLayout";
 import { useAuth } from "../../context/AuthContext";
 
 type InfoModalKey = "info" | "edit" | "faq" | "privacy" | "terms" | null;
@@ -25,6 +26,7 @@ const AVATAR_PRESETS = [
 ];
 
 export default function ProfileScreen() {
+  const { desktop } = useDesktopLayout();
   const router = useRouter();
   const auth = useAuth();
 
@@ -137,7 +139,7 @@ export default function ProfileScreen() {
     <SafeAreaView style={commonStyles.screen} edges={["top"]}>
       <StatusBar barStyle="dark-content" />
       <ScrollView
-        contentContainerStyle={[commonStyles.container, { paddingBottom: 32 }]}
+        contentContainerStyle={[commonStyles.container, desktop && desktopStyles.focusedContent, { paddingBottom: 32 }]}
         keyboardShouldPersistTaps="handled"
       >
         {/* Header */}
@@ -149,7 +151,7 @@ export default function ProfileScreen() {
             marginBottom: 16,
           }}
         >
-          <Text style={{ fontSize: 20, fontWeight: "800", color: colors.text }}>
+          <Text style={[{ fontSize: 20, fontWeight: "800", color: colors.text }, desktop && desktopStyles.heading]}>
             Profil
           </Text>
           <Pressable
@@ -169,6 +171,8 @@ export default function ProfileScreen() {
           </Pressable>
         </View>
 
+        <View style={desktop && desktopStyles.split}>
+        <View style={desktop && desktopStyles.column}>
         {/* Kartu Identitas + Tombol Ubah Profil */}
         <View style={[commonStyles.card, { marginBottom: 16 }]}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
@@ -240,6 +244,8 @@ export default function ProfileScreen() {
           </Pressable>
         </View>
 
+        </View>
+        <View style={desktop && desktopStyles.column}>
         {/* Opsi Interaktif */}
         <View
           style={[
@@ -444,6 +450,8 @@ export default function ProfileScreen() {
             {isLoggingOut ? "Memproses..." : "Keluar"}
           </Text>
         </Pressable>
+        </View>
+        </View>
       </ScrollView>
 
       {/* Modal Detail Info Akun, Ubah Profil, & Informasi */}

@@ -1,6 +1,7 @@
 import { Tabs } from "expo-router";
 import { View, type ColorValue } from "react-native";
 import { colors } from "../../styles/theme";
+import { useDesktopLayout } from "../../hooks/useDesktopLayout";
 
 type TabName = "home" | "queues" | "history" | "profile";
 
@@ -201,13 +202,23 @@ function TabIcon({
 }
 
 export default function TabsLayout() {
+  const { desktop } = useDesktopLayout();
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
+        tabBarPosition: desktop ? "left" : "bottom",
+        tabBarLabelPosition: desktop ? "beside-icon" : undefined,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textLight,
-        tabBarStyle: {
+        tabBarStyle: desktop ? {
+          backgroundColor: colors.surface,
+          borderRightWidth: 1,
+          borderRightColor: colors.border,
+          width: 224,
+          paddingHorizontal: 12,
+          paddingTop: 24,
+        } : {
           backgroundColor: colors.surface,
           borderTopWidth: 1,
           borderTopColor: colors.border,
@@ -215,8 +226,10 @@ export default function TabsLayout() {
           paddingTop: 6,
           paddingBottom: 10,
         },
+        tabBarItemStyle: desktop ? { marginBottom: 8, borderRadius: 12, minHeight: 48 } : undefined,
+        tabBarActiveBackgroundColor: desktop ? colors.primarySoft : undefined,
         tabBarLabelStyle: {
-          fontSize: 12,
+          fontSize: desktop ? 15 : 12,
           fontWeight: "600",
           marginTop: 2,
         },

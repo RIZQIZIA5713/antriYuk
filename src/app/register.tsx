@@ -12,10 +12,12 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
-import { colors, commonStyles } from "../styles/theme";
+import { colors, commonStyles, desktopStyles } from "../styles/theme";
+import { useDesktopLayout } from "../hooks/useDesktopLayout";
 import { useAuth } from "../context/AuthContext";
 
 export default function RegisterScreen() {
+  const { desktop } = useDesktopLayout();
   const router = useRouter();
   const { registerWithEmail } = useAuth();
 
@@ -101,15 +103,17 @@ export default function RegisterScreen() {
           style={{ flex: 1 }}
           contentContainerStyle={[
             commonStyles.container,
+            desktop && desktopStyles.authContent,
             {
               flexGrow: 1,
-              justifyContent: focused ? "flex-start" : "center",
-              paddingBottom: 24,
+              justifyContent: focused && !desktop ? "flex-start" : "center",
+              paddingBottom: desktop ? 40 : 24,
             },
           ]}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
         >
+          <View style={desktop && desktopStyles.authCard}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
             <View
               style={{
@@ -144,10 +148,10 @@ export default function RegisterScreen() {
             Daftar akun baru untuk mulai antre lebih praktis.
           </Text>
 
-          <Text style={{ fontSize: 20, fontWeight: "700", color: colors.text }}>
+          <Text style={[{ fontSize: 20, fontWeight: "700", color: colors.text }, desktop && desktopStyles.heading]}>
             Buat akun AntriYuk
           </Text>
-          <Text style={commonStyles.subtitle}>
+          <Text style={[commonStyles.subtitle, desktop && { marginTop: 4, marginBottom: 20 }]}>
             Lengkapi data di bawah ini untuk membuat akun Anda.
           </Text>
 
@@ -254,6 +258,7 @@ export default function RegisterScreen() {
               </Text>
             </Text>
           </Pressable>
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

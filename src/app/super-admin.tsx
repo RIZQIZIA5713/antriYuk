@@ -13,7 +13,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect, useRouter } from "expo-router";
-import { colors, commonStyles } from "../styles/theme";
+import { colors, commonStyles, desktopStyles } from "../styles/theme";
+import { useDesktopLayout } from "../hooks/useDesktopLayout";
 import { useAuth, type UserRole } from "../context/AuthContext";
 import {
   clearAuditLogsSuperAdmin,
@@ -58,6 +59,7 @@ function getErrorMessage(error: unknown, fallback: string): string {
 }
 
 export default function SuperAdminScreen() {
+  const { desktop } = useDesktopLayout();
   const router = useRouter();
   const { isReady, userId, userEmail, userRole, isSuperAdmin, isAdminOrAbove } =
     useAuth();
@@ -373,6 +375,7 @@ export default function SuperAdminScreen() {
           style={{ flex: 1 }}
           contentContainerStyle={[
             commonStyles.container,
+            desktop && desktopStyles.content,
             { paddingBottom: 36 },
           ]}
           keyboardShouldPersistTaps="handled"
@@ -416,7 +419,7 @@ export default function SuperAdminScreen() {
                 </Text>
               </Pressable>
               <Text
-                style={{ fontSize: 19, fontWeight: "800", color: colors.text }}
+                style={[{ fontSize: 19, fontWeight: "800", color: colors.text }, desktop && desktopStyles.heading]}
               >
                 {isSuperAdmin ? "Panel Super Admin" : "Panel Admin"}
               </Text>
@@ -523,8 +526,8 @@ export default function SuperAdminScreen() {
 
           {/* RINGKASAN */}
           {!loading && !errorMsg && tab === "ringkasan" ? (
-            <View style={{ gap: 12 }}>
-              <View style={{ flexDirection: "row", gap: 12 }}>
+            <View style={[{ gap: 12 }, desktop && desktopStyles.split]}>
+              <View style={[{ flexDirection: "row", gap: 12 }, desktop && desktopStyles.column]}>
                 <View style={[commonStyles.card, { flex: 1 }]}>
                   <Text style={{ fontSize: 12, color: colors.textSecondary }}>
                     Pengguna
@@ -556,7 +559,7 @@ export default function SuperAdminScreen() {
                   </Text>
                 </View>
               </View>
-              <View style={{ flexDirection: "row", gap: 12 }}>
+              <View style={[{ flexDirection: "row", gap: 12 }, desktop && desktopStyles.column]}>
                 <View style={[commonStyles.card, { flex: 1 }]}>
                   <Text style={{ fontSize: 12, color: colors.textSecondary }}>
                     Antrean Aktif
@@ -593,7 +596,7 @@ export default function SuperAdminScreen() {
 
           {/* ANTREAN (Super Admin & Admin) */}
           {!loading && !errorMsg && tab === "antrean" ? (
-            <View style={{ gap: 10 }}>
+            <View style={[{ gap: 10 }, desktop && desktopStyles.grid]}>
               {queues.length === 0 ? (
                 <View
                   style={[
@@ -607,7 +610,7 @@ export default function SuperAdminScreen() {
                 </View>
               ) : (
                 queues.map((q) => (
-                  <View key={q.id} style={commonStyles.card}>
+                  <View key={q.id} style={[commonStyles.card, desktop && desktopStyles.half]}>
                     <View
                       style={{
                         flexDirection: "row",

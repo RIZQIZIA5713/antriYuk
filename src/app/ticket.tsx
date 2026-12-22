@@ -10,7 +10,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { colors, commonStyles } from "../styles/theme";
+import { colors, commonStyles, desktopStyles } from "../styles/theme";
+import { useDesktopLayout } from "../hooks/useDesktopLayout";
 import {
   cancelQueueTicket,
   deleteOwnQueueTicket,
@@ -20,6 +21,7 @@ import { useAuth } from "../context/AuthContext";
 import type { Queue, QueueStatus } from "../data/queues";
 
 export default function TicketScreen() {
+  const { desktop } = useDesktopLayout();
   const router = useRouter();
   const { userId } = useAuth();
   const params = useLocalSearchParams<{
@@ -160,7 +162,7 @@ export default function TicketScreen() {
   return (
     <SafeAreaView style={commonStyles.screen} edges={["top"]}>
       <StatusBar barStyle="dark-content" />
-      <ScrollView contentContainerStyle={[commonStyles.container, { paddingBottom: 32 }]}>
+      <ScrollView contentContainerStyle={[commonStyles.container, desktop && desktopStyles.focusedContent, { paddingBottom: 32 }]}>
         {/* Header */}
         <View
           style={{
@@ -192,6 +194,8 @@ export default function TicketScreen() {
           </Text>
         </View>
 
+        <View style={desktop && desktopStyles.split}>
+        <View style={desktop && desktopStyles.column}>
         {/* Kartu Tiket Utama */}
         <View
           style={[
@@ -377,6 +381,8 @@ export default function TicketScreen() {
           </View>
         </View>
 
+        </View>
+        <View style={desktop && desktopStyles.column}>
         {/* Catatan Lokasi */}
         <View
           style={{
@@ -470,6 +476,8 @@ export default function TicketScreen() {
               </Text>
             </Pressable>
           ) : null}
+        </View>
+        </View>
         </View>
       </ScrollView>
     </SafeAreaView>

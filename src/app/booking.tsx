@@ -11,7 +11,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { colors, commonStyles } from "../styles/theme";
+import { colors, commonStyles, desktopStyles } from "../styles/theme";
+import { useDesktopLayout } from "../hooks/useDesktopLayout";
 import type { PlaceItem } from "../data/places";
 import { fetchPlaceById, takeQueueTicket } from "../services/antriyukApi";
 import { useAuth } from "../context/AuthContext";
@@ -47,6 +48,7 @@ function showAlert(title: string, message: string, onConfirm?: () => void) {
 }
 
 export default function BookingScreen() {
+  const { desktop } = useDesktopLayout();
   const router = useRouter();
   const { userId } = useAuth();
   const params = useLocalSearchParams<{
@@ -204,7 +206,7 @@ export default function BookingScreen() {
     <SafeAreaView style={commonStyles.screen} edges={["top"]}>
       <StatusBar barStyle="dark-content" />
       <ScrollView
-        contentContainerStyle={[commonStyles.container, { paddingBottom: 32 }]}
+        contentContainerStyle={[commonStyles.container, desktop && desktopStyles.focusedContent, { paddingBottom: 32 }]}
       >
         <View
           style={{
@@ -273,6 +275,8 @@ export default function BookingScreen() {
           </View>
         </View>
 
+        <View style={desktop && desktopStyles.split}>
+        <View style={desktop && desktopStyles.column}>
         <Text style={[commonStyles.cardTitle, { marginBottom: 10 }]}>
           Pilih Layanan
         </Text>
@@ -420,6 +424,8 @@ export default function BookingScreen() {
           </View>
         </View>
 
+        </View>
+        <View style={desktop && desktopStyles.column}>
         <Text style={[commonStyles.cardTitle, { marginBottom: 10 }]}>
           Ringkasan
         </Text>
@@ -487,6 +493,8 @@ export default function BookingScreen() {
                   : "Ambil Antrean"}
           </Text>
         </Pressable>
+        </View>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );

@@ -19,7 +19,8 @@ import Svg, {
   G,
   Text as SvgText,
 } from "react-native-svg";
-import { colors, commonStyles } from "../styles/theme";
+import { colors, commonStyles, desktopStyles } from "../styles/theme";
+import { useDesktopLayout } from "../hooks/useDesktopLayout";
 import { useAuth } from "../context/AuthContext";
 
 const ONBOARDING_SLIDES = [
@@ -53,6 +54,7 @@ const ONBOARDING_SLIDES = [
 ];
 
 export default function WelcomeScreen() {
+  const { desktop } = useDesktopLayout();
   const router = useRouter();
   const { isReady, isLoggedIn } = useAuth();
 
@@ -234,6 +236,7 @@ export default function WelcomeScreen() {
         contentContainerStyle={[
           commonStyles.container,
           { flexGrow: 1, justifyContent: "space-between", paddingVertical: 18 },
+          desktop && [desktopStyles.focusedContent, { maxWidth: 900, justifyContent: "center", paddingVertical: 40 }],
         ]}
         keyboardShouldPersistTaps="handled"
       >
@@ -317,7 +320,7 @@ export default function WelcomeScreen() {
               style={{
                 backgroundColor: "#E4EFE9",
                 borderRadius: 18,
-                height: 234,
+                height: desktop ? 320 : 234,
                 alignItems: "center",
                 justifyContent: "center",
                 overflow: "hidden",
@@ -362,7 +365,7 @@ export default function WelcomeScreen() {
                 </Text>
               </Animated.View>
 
-              <Svg width={320} height={206} viewBox="0 0 340 206">
+              <Svg width={desktop ? 440 : 320} height={desktop ? 266 : 206} viewBox="0 0 340 206">
                 {/* Dekorasi lingkaran lembut & lantai */}
                 <Circle cx="110" cy="96" r="68" fill="#D5E6DD" opacity="0.7" />
                 <Circle cx="262" cy="84" r="54" fill="#F3ECD8" opacity="0.85" />
@@ -643,8 +646,8 @@ export default function WelcomeScreen() {
             <Text
               style={{
                 marginTop: 14,
-                fontSize: 28,
-                lineHeight: 35,
+                fontSize: desktop ? 38 : 28,
+                lineHeight: desktop ? 46 : 35,
                 fontWeight: "800",
                 color: colors.text,
                 textAlign: "center",
@@ -675,7 +678,7 @@ export default function WelcomeScreen() {
         </View>
 
         {/* CTA Actions */}
-        <View style={{ marginTop: 22 }}>
+        <View style={[{ marginTop: 22 }, desktop && { width: "100%", maxWidth: 400, alignSelf: "center" }]}>
           <Animated.View style={{ transform: [{ scale: btnScale }] }}>
             <Pressable
               style={[commonStyles.button, { flexDirection: "row", gap: 8 }]}
